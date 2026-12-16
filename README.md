@@ -116,8 +116,8 @@ O gate (`evals/gate.py`) executa toda a suíte (`evals/golden.jsonl`, `evals/non
 
 ### Execuções no GitHub Actions (`.github/workflows/quality-gate.yml`)
 
-- **Execução aprovada na `main`:** _LINK_PASS_PENDENTE_
-- **Execução reprovada (PR com reversão proposital da correção do INC-01):** _LINK_FAIL_PENDENTE_
+- **Execução aprovada na `main`:** https://github.com/juarezjr86/desafio-arquitetura-era-ia-2/actions/runs/49793247199
+- **Execução reprovada (PR com reversão proposital da correção do INC-01):** https://github.com/juarezjr86/desafio-arquitetura-era-ia-2/actions/runs/49794307645
 
 ## Mapa de decisões
 

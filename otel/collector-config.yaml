@@ -1,0 +1,33 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/redact:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "[CPF_REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(sal[aá]rio\\s*:\\s*)R\\$\\s*[\\d.,]+", "$${1}[SALARIO_REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "\\d{1,3}(?:\\.\\d{3})+,\\d{2}", "[VALOR_REDIGIDO]")'
+      - context: spanevent
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}", "[CPF_REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(sal[aá]rio\\s*:\\s*)R\\$\\s*[\\d.,]+", "$${1}[SALARIO_REDIGIDO]")'
+          - 'replace_all_patterns(attributes, "value", "\\d{1,3}(?:\\.\\d{3})+,\\d{2}", "[VALOR_REDIGIDO]")'
+  batch:
+    timeout: 500ms
+
+exporters:
+  otlphttp/jaeger:
+    endpoint: http://jaeger:4318
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/redact, batch]
+      exporters: [otlphttp/jaeger]
